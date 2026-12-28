@@ -1,0 +1,13 @@
+{
+  "name": "arch-craft",
+  "version": "1.0.0",
+  "description": "Your coding agent draws buildings: plans, axes and columns, sections, elevations, DXF for CAD, renders, a walkthrough film, 3D model files and a presentation board, all from one data file.",
+  "author": {
+    "name": "NYXON",
+    "url": "https://github.com/nyxon-tech"
+  },
+  "homepage": "https://github.com/nyxon-tech/arch-craft",
+  "repository": "https://github.com/nyxon-tech/arch-craft",
+  "license": "MIT",
+  "keywords": ["architecture", "floor-plan", "agent-skill", "dxf", "threejs", "archviz", "persian"]
+}

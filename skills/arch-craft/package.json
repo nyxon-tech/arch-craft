@@ -1,0 +1,10 @@
+{
+  "name": "arch-craft-studio",
+  "private": true,
+  "type": "module",
+  "description": "Render engine for the arch-craft skill",
+  "dependencies": {
+    "mp4-muxer": "^5.2.2",
+    "three": "^0.188.0"
+  }
+}

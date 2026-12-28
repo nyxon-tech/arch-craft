@@ -1,0 +1,17 @@
+{
+  "name": "nyxon-arch",
+  "owner": {
+    "name": "NYXON",
+    "url": "https://github.com/nyxon-tech"
+  },
+  "metadata": {
+    "description": "Architecture skill from NYXON."
+  },
+  "plugins": [
+    {
+      "name": "arch-craft",
+      "source": "./",
+      "description": "Your coding agent draws buildings: plans, axes and columns, sections, elevations, DXF for CAD, renders, a walkthrough film, 3D model files and a presentation board, all from one data file."
+    }
+  ]
+}
