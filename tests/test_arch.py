@@ -2,7 +2,7 @@
 import copy, json, os, sys, tempfile, unittest
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(R, "skills", "arch-craft", "scripts"))
-import checks, scene, sheets  # noqa: E402
+import checks, program, scene, sheets  # noqa: E402
 from geom import Project, stair, parts  # noqa: E402
 
 BASE = json.load(open(os.path.join(R, "examples", "book-house", "project.json"), encoding="utf-8"))
@@ -124,6 +124,32 @@ class Example(unittest.TestCase):
                 s.assertGreater(p["h"], 0)
                 s.assertGreaterEqual(len(p["r"][0]), 3)
         json.dumps(q)
+
+    def test_program_counts_and_areas(s):
+        P = Project(s.d)
+        D = program.build(P)
+        rows = {q["name"]: q for q in D["rows"]}
+        s.assertEqual(sum(sum(q["n"]) for q in D["rows"] + D["shafts"]), sum(len(q.rooms) for q in P.st))
+        s.assertEqual({q["name"]: q["n"] for q in D["shafts"]}, {"پله": [1, 1], "آسانسور": [1, 1]})
+        s.assertEqual(rows["سالن مطالعه"]["areas"], [50])
+        for f, st in zip(D["floors"], P.st):
+            s.assertEqual(f["rooms"] + f["other"] + f["rest"], f["gross"])
+            s.assertGreater(f["rest"], 0)
+        s.assertIn('class="sh"', program.page(P, D))
+
+    def test_program_groups_numbered_rooms(s):
+        walls = [{"path": [[0, 0], [9, 0], [9, 4], [0, 4]], "closed": True}, {"path": [[3, 0], [3, 4]]}, {"path": [[6, 0], [6, 4]]}]
+        rooms = [{"name": "Class 1", "at": [1, 2], "zone": "A"}, {"name": "Class 2", "at": [4, 2], "zone": "A"}, {"name": "=Hall", "at": [7, 2]}, {"name": "Desk", "at": [8, 2]}]
+        P = Project({"storeys": [{"level": 0, "height": 3, "walls": walls, "rooms": rooms}]})
+        D = program.build(P)
+        s.assertEqual([(q["name"], q["n"], q["areas"]) for q in D["rows"]], [("Class", [2], [11, 11]), ("=Hall", [1], [11]), ("Desk", [1], [])])
+        s.assertEqual([program.base(x) for x in ("نمازخانه‌ی ۱", "کلاس ۲", "Studio 54", "12")], ["نمازخانه", "کلاس", "Studio", "12"])
+        with tempfile.TemporaryDirectory() as t:
+            f = program.write_table(P, D, os.path.join(t, "p"))
+            if f.endswith(".xlsx"):
+                import openpyxl
+                w = openpyxl.load_workbook(f).active
+                s.assertEqual((w["E2"].value, w["C3"].data_type, w["G5"].value), ("=SUM(D2:D2)", "s", "=SUM(G2:G4)"))
 
     def test_minimal_project(s):
         d = {"storeys": [{"level": 0, "height": 3, "walls": [{"path": [[0, 0], [5, 0], [5, 4], [0, 4]], "closed": True}], "openings": [{"at": [2, 0]}], "rooms": [{"name": "Room", "at": [2, 2]}]}]}

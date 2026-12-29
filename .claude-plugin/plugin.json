@@ -1,7 +1,7 @@
 {
   "name": "arch-craft",
-  "version": "1.0.0",
-  "description": "Your coding agent draws buildings: plans, axes and columns, sections, elevations, DXF for CAD, renders, a walkthrough film, 3D model files and a presentation board, all from one data file.",
+  "version": "1.1.0",
+  "description": "Your coding agent draws buildings: plans, axes and columns, a room schedule, sections, elevations, DXF for CAD, renders, a walkthrough film, 3D model files and a presentation board, all from one data file.",
   "author": {
     "name": "NYXON",
     "url": "https://github.com/nyxon-tech"

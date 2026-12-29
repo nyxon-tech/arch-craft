@@ -9,7 +9,19 @@ One folder per job, names in the user's language:
 4_drawings/  sheets PDF, DXF per sheet
 5_3d/        GLB, OBJ + MTL + textures
 6_report/    PDF or MD
+7_program/   room schedule: PDF, XLSX
 ```
+
+## A light copy to send
+
+When the user wants one file for a messenger or a teacher, pack only the latest version of each thing:
+
+- films at 1080p and 5 to 6 Mbps; at 3 Mbps foliage and stone turn soft
+- pictures as JPG at quality 88 to 93, and no PNG beside the same picture as JPG or PDF
+- either OBJ with its textures or GLB, not both
+- no earlier versions, silent copies or masters
+
+Move the heavy files to a folder beside the delivery; do not delete them. Update the file list in the report. Then test the zip: open it, compare the number and size of the files, and say how big it is. Offer a short caption that names the project, the people and what is inside.
 
 ## Verify the files, not the commands
 

@@ -4,6 +4,7 @@
   arch.py check    project.json            contradictions and design rules
   arch.py suggest  project.json [--write]  axes and columns from the wall layout
   arch.py sheets   project.json [--out D]  titled PDF sheets, PNG previews, one DXF per sheet
+  arch.py program  project.json [--out D]  room schedule: storey, count and net area of every space
   arch.py board    project.json [--out D]  one A2 presentation board (render the views first)
   arch.py scene    project.json [--out D]  scene.json for the 3D studio
   arch.py report   project.json [--out D]  areas, columns, findings as Markdown
@@ -56,7 +57,7 @@ def main():
     for st in (sys.stdout, sys.stderr):
         st.reconfigure(encoding="utf-8")
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("cmd", choices=["check", "suggest", "sheets", "board", "scene", "report"])
+    a.add_argument("cmd", choices=["check", "suggest", "sheets", "program", "board", "scene", "report"])
     a.add_argument("project")
     a.add_argument("--out", default=None)
     a.add_argument("--write", action="store_true", help="suggest: write the result into project.json")
@@ -98,6 +99,17 @@ def main():
         f = os.path.join(out, "report.md")
         open(f, "w", encoding="utf-8").write(report(P, checks.run(P)))
         print(f)
+    elif q.cmd == "program":
+        import program
+        D = program.build(P)
+        f = os.path.join(out, "program.html")
+        open(f, "w", encoding="utf-8").write(program.page(P, D))
+        t = program.write_table(P, D, os.path.join(out, "program"))
+        print(t if t.endswith(".xlsx") else f"{t}  (install openpyxl for an .xlsx file)")
+        for x in D["floors"]:
+            print(f"{x['name']}: {x['rooms']} m2 in named spaces, {x['other']} unnamed, {x['gross']} gross")
+        if not q.no_pdf:
+            subprocess.run(["node", os.path.join(HERE, "pdf.mjs"), f, os.path.join(out, "program.pdf"), "210", "297", "1.6"], check=True)
     elif q.cmd == "board":
         import board
         doc, (w, h) = board.build(P, os.path.dirname(os.path.abspath(q.project)), out)

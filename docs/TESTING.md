@@ -2,13 +2,13 @@
 
 **English** · [فارسی](./TESTING.fa.md)
 
-What was run, what was seen, and what was not tested. Dated 2026-12-28.
+What was run, what was seen, and what was not tested. Dated 2026-12-28; the room schedule was added and tested on 2026-12-29.
 
 **Machine.** Windows 11, Python 3, Node.js 22 or newer, Chrome with a hardware graphics card.
 
 ## Automatic tests
 
-`python -m unittest discover tests`: 21 tests, all pass. They cover room areas, ramp, stair, door, column and level rules, stairs outside the building or inside a wall, steps and ramps that do not arrive, the axis proposal, and the sheets, DXF files and scene of the sample. They need `shapely` and `ezdxf` and no browser.
+`python -m unittest discover tests`: 23 tests, all pass. They cover room areas, the room schedule, ramp, stair, door, column and level rules, stairs outside the building or inside a wall, steps and ramps that do not arrive, the axis proposal, and the sheets, DXF files and scene of the sample. They need `shapely` and `ezdxf` and no browser.
 
 ## Sample project
 
@@ -16,6 +16,7 @@ What was run, what was seen, and what was not tested. Dated 2026-12-28.
 | --- | --- |
 | `check` | no errors, warnings or notes |
 | `sheets` | 13 sheets; all 13 DXF files pass the `ezdxf` audit with no errors |
+| `program` | room schedule opened as PDF and XLSX; storeys add up to the gross area. A 60-room project was used to see the page break, and the CSV fallback was run without `openpyxl` |
 | `views`, `board` | opened and judged by eye |
 | `film` | 1280×720, 44 s, 1326 frames, about 40 s to render with 2 workers; 20 frames across its length looked at |
 | `export` | GLB valid; OBJ with about 200,000 faces and no broken indices |

@@ -11,6 +11,7 @@
 **مهارتی که با آن ایجنت هوش مصنوعی شما ساختمان را می‌کشد و ارائه می‌کند.** ساختمان را توصیف کنید، یا PDF، عکس یا اسکیس پلان را بفرستید. ایجنت یک فایل داده بر حسب متر می‌نویسد و همه‌ی خروجی‌ها از همان ساخته می‌شوند:
 
 - پلان مبلمان، پلان آکس‌بندی و پلان ستون‌گذاری
+- جدول برنامه‌ی فیزیکی: طبقه، تعداد و مساحت خالص هر فضا، به‌صورت PDF و اکسل
 - برش، نما و سایت پلان در شیت‌های A3 تا A0 با کادر مشخصات
 - برای هر شیت یک فایل DXF لایه‌بندی‌شده برای اتوکد
 - رندر روز و غروب، و فیلم گردش در ساختمان با زیرنویس
@@ -30,7 +31,7 @@
   </tr>
 </table>
 
-هرچه در این صفحه می‌بینید از [یک فایل](./examples/book-house/project.json) ساخته شده و هیچ تصویری کار مولد تصویر نیست. [فیلم نمونه](./examples/book-house/film.mp4) (۴۴ ثانیه)، [شیت‌ها](./examples/book-house/sheets.pdf) و [شیت ارائه](./examples/book-house/board.pdf) را هم ببینید.
+هرچه در این صفحه می‌بینید از [یک فایل](./examples/book-house/project.json) ساخته شده و هیچ تصویری کار مولد تصویر نیست. [فیلم نمونه](./examples/book-house/film.mp4) (۴۴ ثانیه)، [شیت‌ها](./examples/book-house/sheets.pdf)، [برنامه‌ی فیزیکی](./examples/book-house/program.pdf) و [شیت ارائه](./examples/book-house/board.pdf) را هم ببینید.
 
 ## نصب
 
@@ -57,7 +58,7 @@ npx skills add nyxon-tech/arch-craft
 
 **دستی**: پوشه‌ی <code dir="ltr">skills/arch-craft</code> را در پوشه‌ی مهارت‌های ایجنت کپی کنید، برای نمونه <code dir="ltr">~/.claude/skills/arch-craft</code>.
 
-بعد یک گفت‌وگوی تازه باز کنید. ایجنت بار اول اجازه می‌گیرد تا سه بسته‌ی پایتون (<code dir="ltr">shapely</code>، <code dir="ltr">ezdxf</code> و <code dir="ltr">pypdf</code>) و دو بسته‌ی npm (<code dir="ltr">three</code> و <code dir="ltr">mp4-muxer</code>) را نصب کند.
+بعد یک گفت‌وگوی تازه باز کنید. ایجنت بار اول اجازه می‌گیرد تا چهار بسته‌ی پایتون (<code dir="ltr">shapely</code>، <code dir="ltr">ezdxf</code>، <code dir="ltr">pypdf</code> و <code dir="ltr">openpyxl</code>) و دو بسته‌ی npm (<code dir="ltr">three</code> و <code dir="ltr">mp4-muxer</code>) را نصب کند.
 
 پایتون ۳٫۱۰ یا تازه‌تر، Node.js ۲۲ یا تازه‌تر و کروم یا Edge لازم است. به اتوکد، بلندر، ffmpeg و کلید API نیازی نیست.
 
@@ -72,7 +73,7 @@ npx skills add nyxon-tech/arch-craft
 3. جهت شمال و سمت ورودی
 4. اسکلت فلزی یا بتنی، اگر ستون‌گذاری می‌خواهید
 5. نام‌های کادر مشخصات، زبان و اندازه‌ی کاغذ
-6. خروجی‌هایی که می‌خواهید: پلان، ستون‌گذاری، شیت ارائه، رندر، فیلم، فایل اتوکد و سه‌بعدی
+6. خروجی‌هایی که می‌خواهید: پلان، برنامه‌ی فیزیکی، ستون‌گذاری، شیت ارائه، رندر، فیلم، فایل اتوکد و سه‌بعدی
 7. نمونه، اگر نتیجه باید شبیه آن باشد
 
 نمونه‌ی درخواست‌ها و روند کار در [راهنمای فارسی](./docs/GUIDE.fa.md) است.
@@ -87,6 +88,7 @@ npx skills add nyxon-tech/arch-craft
 | کنترل | <code dir="ltr">arch.py check project.json</code> | خطاها و هشدارها با محل هرکدام |
 | آکس و ستون | <code dir="ltr">arch.py suggest project.json --write</code> | شبکه‌ی پیشنهادی و ستون‌های روی هم |
 | شیت‌ها | <code dir="ltr">arch.py sheets project.json</code> | PDF، پیش‌نمایش و DXF هر شیت |
+| برنامه‌ی فیزیکی | <code dir="ltr">arch.py program project.json</code> | تعداد و مساحت خالص فضاها، PDF و اکسل |
 | تصویرها | <code dir="ltr">studio.mjs views project.json</code> | رندر دوربین‌های تعریف‌شده |
 | فیلم | <code dir="ltr">studio.mjs film project.json</code> | MP4 با تیتراژ و زیرنویس |
 | مدل | <code dir="ltr">studio.mjs export project.json</code> | GLB، OBJ و بافت‌ها |
@@ -112,7 +114,7 @@ npx skills add nyxon-tech/arch-craft
 
 ## سپاس
 
-[three.js](https://threejs.org)، [mp4-muxer](https://github.com/Vanilagy/mp4-muxer)، [Shapely](https://shapely.readthedocs.io)، [ezdxf](https://ezdxf.mozman.at) و [pypdf](https://pypdf.readthedocs.io). فونت [وزیرمتن](https://github.com/rastikerdar/vazirmatn) با [مجوز OFL](./skills/arch-craft/assets/fonts/OFL.txt) همراه مهارت است.
+[three.js](https://threejs.org)، [mp4-muxer](https://github.com/Vanilagy/mp4-muxer)، [Shapely](https://shapely.readthedocs.io)، [ezdxf](https://ezdxf.mozman.at)، [pypdf](https://pypdf.readthedocs.io) و [openpyxl](https://openpyxl.readthedocs.io). فونت [وزیرمتن](https://github.com/rastikerdar/vazirmatn) با [مجوز OFL](./skills/arch-craft/assets/fonts/OFL.txt) همراه مهارت است.
 
 ## مجوز
 

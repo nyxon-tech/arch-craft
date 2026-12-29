@@ -9,6 +9,7 @@
 **An agent skill that lets your coding agent draw and present a building.** You describe the building, or send a PDF, photo or sketch of a plan. The agent writes one data file in metres, and every output comes from it:
 
 - furnished plans, axis plans and column plans
+- a room schedule: storey, count and net area of every space, as PDF and Excel
 - sections, elevations and a site plan, on titled A3 to A0 sheets
 - one layered DXF per sheet for AutoCAD
 - day and dusk renders, and a walkthrough film with captions
@@ -28,7 +29,7 @@ It works in Persian and in English, and it checks ramps, stairs, doors, columns 
   </tr>
 </table>
 
-Everything on this page was made by the skill from [one file](./examples/book-house/project.json). No picture here comes from an image generator. [Watch the film it made](./examples/book-house/film.mp4) (44 s), or open the [sheets](./examples/book-house/sheets.pdf) and the [board](./examples/book-house/board.pdf).
+Everything on this page was made by the skill from [one file](./examples/book-house/project.json). No picture here comes from an image generator. [Watch the film it made](./examples/book-house/film.mp4) (44 s), or open the [sheets](./examples/book-house/sheets.pdf), the [room schedule](./examples/book-house/program.pdf) and the [board](./examples/book-house/board.pdf).
 
 ## Install
 
@@ -47,7 +48,7 @@ npx skills add nyxon-tech/arch-craft
 
 **By hand**: copy `skills/arch-craft` into your agent's skills folder, for example `~/.claude/skills/arch-craft`.
 
-Then start a new session. The first time you use the skill, the agent asks to install three Python packages (`shapely`, `ezdxf`, `pypdf`) and two npm packages (`three`, `mp4-muxer`).
+Then start a new session. The first time you use the skill, the agent asks to install four Python packages (`shapely`, `ezdxf`, `pypdf`, `openpyxl`) and two npm packages (`three`, `mp4-muxer`).
 
 You need Python 3.10 or newer, Node.js 22 or newer, and Chrome or Edge. No CAD program, no Blender, no ffmpeg and no API key.
 
@@ -62,7 +63,7 @@ The more of this you send at the start, the fewer questions come back:
 3. north and the side of the entrance
 4. steel or concrete, if you want columns
 5. names for the title block, language and paper size
-6. what you want: plans, columns, board, renders, film, CAD and 3D files
+6. what you want: plans, room schedule, columns, board, renders, film, CAD and 3D files
 7. a sample, if the result must look like one
 
 If you have only an idea, give the plot size and the rooms. The agent proposes a plan.
@@ -75,6 +76,7 @@ If you have only an idea, give the plot size and the rooms. The agent proposes a
 | Check | `arch.py check project.json` | errors and warnings, each with its place |
 | Axes and columns | `arch.py suggest project.json --write` | a first grid, columns that stack |
 | Sheets | `arch.py sheets project.json` | PDF, previews, one DXF per sheet |
+| Room schedule | `arch.py program project.json` | counts and net areas, PDF and XLSX |
 | Pictures | `studio.mjs views project.json` | the cameras you named |
 | Film | `studio.mjs film project.json` | MP4 with title, captions, end card |
 | Models | `studio.mjs export project.json` | GLB, OBJ, textures |
@@ -110,7 +112,7 @@ What was tested, and what failed on the way, is in [`docs/TESTING.md`](./docs/TE
 
 ## Credits
 
-[three.js](https://threejs.org), [mp4-muxer](https://github.com/Vanilagy/mp4-muxer), [Shapely](https://shapely.readthedocs.io), [ezdxf](https://ezdxf.mozman.at) and [pypdf](https://pypdf.readthedocs.io). The [Vazirmatn](https://github.com/rastikerdar/vazirmatn) font is included under the [SIL Open Font License](./skills/arch-craft/assets/fonts/OFL.txt).
+[three.js](https://threejs.org), [mp4-muxer](https://github.com/Vanilagy/mp4-muxer), [Shapely](https://shapely.readthedocs.io), [ezdxf](https://ezdxf.mozman.at), [pypdf](https://pypdf.readthedocs.io) and [openpyxl](https://openpyxl.readthedocs.io). The [Vazirmatn](https://github.com/rastikerdar/vazirmatn) font is included under the [SIL Open Font License](./skills/arch-craft/assets/fonts/OFL.txt).
 
 ## Licence
 

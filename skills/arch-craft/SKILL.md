@@ -1,12 +1,12 @@
 ---
 name: arch-craft
 description: >-
-  Draw and present buildings. From one data file (project.json) it makes furnished plans, axis and column plans (آکس‌بندی و ستون‌گذاری), sections, elevations, a site plan, titled A3 to A0 PDF sheets, layered DXF files for AutoCAD, daylight and dusk renders, an exterior and interior walkthrough film (MP4), GLB and OBJ models for 3ds Max or Blender, and a one-page presentation board (شیت‌بندی، پوستر، بروشور معماری). It checks ramps, stairs, doors, columns and levels against design rules. Use it when someone wants a floor plan, wants a plan traced from a PDF, photo or sketch, wants columns or grid axes placed, needs a ramp or stair worked out, asks for an architectural render, animation or tour (پلان، نقشه‌کشی، برش، نما، رندر، انیمیشن معماری، فیلم سه‌بعدی ساختمان), or has an architecture assignment to hand in, in Persian or English. Not a structural calculation, not a permit set, and not for mechanical parts.
+  Draw and present buildings. From one data file (project.json) it makes furnished plans, axis and column plans (آکس‌بندی و ستون‌گذاری), sections, elevations, a site plan, titled A3 to A0 PDF sheets, a room schedule with counts and net areas (برنامه‌ی فیزیکی، جدول فضاها), layered DXF files for AutoCAD, daylight and dusk renders, an exterior and interior walkthrough film (MP4), GLB and OBJ models for 3ds Max or Blender, and a one-page presentation board (شیت‌بندی، پوستر، بروشور معماری). It checks ramps, stairs, doors, columns and levels against design rules. Use it when someone wants a floor plan, wants a plan traced from a PDF, photo or sketch, wants columns or grid axes placed, needs a ramp or stair worked out, asks for an architectural render, animation or tour (پلان، نقشه‌کشی، برش، نما، رندر، انیمیشن معماری، فیلم سه‌بعدی ساختمان), or has an architecture assignment to hand in, in Persian or English. Not a structural calculation, not a permit set, and not for mechanical parts.
 license: MIT
 compatibility: Needs Python 3.10+ with shapely and ezdxf (pypdf to read PDF plans), Node.js 22+, and Chrome or Edge. Tested on Windows 11.
 metadata:
   author: nyxon-tech
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Arch Craft
@@ -19,12 +19,12 @@ You describe the building once, in `project.json`, in metres. Scripts derive eve
 
 Answer in the user's language, and translate findings of `check` for them. `"lang": "fa"` or `"en"` sets the language of sheets, captions and board; when someone wants both, make two project files and two `--out` folders.
 
-این مهارت دوزبانه است. اگر کاربر فارسی می‌نویسد، پرسش‌ها، گزارش و نتیجه‌ی کنترل را به فارسی ساده بنویس، `"lang": "fa"` بگذار، نام فضاها را فارسی بنویس و این اصطلاح‌ها را به کار ببر: آکس‌بندی، ستون‌گذاری، برش، نما، تراز، پاگرد، زیربنا، شیت‌بندی.
+این مهارت دوزبانه است. اگر کاربر فارسی می‌نویسد، پرسش‌ها، گزارش و نتیجه‌ی کنترل را به فارسی ساده بنویس، `"lang": "fa"` بگذار، نام فضاها را فارسی بنویس و این اصطلاح‌ها را به کار ببر: آکس‌بندی، ستون‌گذاری، برش، نما، تراز، پاگرد، زیربنا، برنامه‌ی فیزیکی، شیت‌بندی.
 
 ## Set up once
 
 ```bash
-python -m pip install shapely ezdxf pypdf
+python -m pip install shapely ezdxf pypdf openpyxl
 npm install --prefix "<skill>"
 ```
 
@@ -44,7 +44,7 @@ Then collect what the job needs. Ask in one message, only for what is missing an
 | Structure: steel or concrete | ask only when columns are part of the job |
 | Room names | propose them from the furniture and say so |
 | Names for the title block, language, paper size | ask once; default to the user's language and A2 |
-| Which deliverables | plan set, columns, board, renders, film, model files |
+| Which deliverables | plan set, room schedule, columns, board, renders, film, model files |
 
 ## 2. Get the geometry
 
@@ -69,6 +69,14 @@ python "<skill>/scripts/arch.py" sheets  project.json            # out/sheets.pd
 `suggest` is a first proposal. Read [references/columns.md](references/columns.md) and correct it by eye: columns belong in walls and corners, stack from storey to storey, and stay out of doors, windows and halls.
 
 **Open every sheet preview yourself** (`out/sheets_N.png`), and zoom in on crops where text is dense. Look for labels over lines, a door that opens into furniture, a room nobody can enter, a missing stair or lift, dimensions that do not add up.
+
+### Room schedule · برنامه‌ی فیزیکی
+
+```bash
+python "<skill>/scripts/arch.py" program project.json     # out/program.pdf, program.xlsx (.csv without openpyxl)
+```
+
+One line per kind of space: storey, count, net area of each, total, and a table that adds up to the gross area. Give rooms a `zone` first, so the lines are grouped. Where one open space holds several rooms (lobby and reception), draw a `poly` for each and tell the user where you put the border, because their areas depend on it. If you proposed the names, say so. Point out rooms that are small for their use.
 
 ## 4. Render and film
 

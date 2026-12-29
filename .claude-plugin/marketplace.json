@@ -11,7 +11,7 @@
     {
       "name": "arch-craft",
       "source": "./",
-      "description": "Your coding agent draws buildings: plans, axes and columns, sections, elevations, DXF for CAD, renders, a walkthrough film, 3D model files and a presentation board, all from one data file."
+      "description": "Your coding agent draws buildings: plans, axes and columns, a room schedule, sections, elevations, DXF for CAD, renders, a walkthrough film, 3D model files and a presentation board, all from one data file."
     }
   ]
 }
